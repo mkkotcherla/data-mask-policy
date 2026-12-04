@@ -2,7 +2,7 @@
 
 **PII masking and JSON redaction for Node.js, JavaScript, TypeScript, and Python.** Use one JSON policy across services to protect sensitive fields in API responses, structured logs, data exports, and AI payloads. Both implementations run locally with zero runtime dependencies.
 
-[Install](#install) · [Industry use cases](#industry-use-cases) · [Documentation links](#documentation-links)
+[Install](#install) · [Industry use cases](#industry-use-cases) · [JavaScript and TypeScript API](#javascript-and-typescript-api) · [Python API](#python-api) · [Documentation links](#documentation-links)
 
 ## Install
 
@@ -51,101 +51,131 @@ CommonJS uses synchronous `require('data-mask-policy')`. TypeScript exports type
 
 Each use case has a runnable policy, a synthetic input record, and an expected output verified in Node.js and Python.
 
+[Read the full industry use case guide](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/industry-use-cases.md) · [Open the runnable JSON fixtures](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/examples/industry.json)
+
 ### Banking and financial services
 
-Keep the transaction reference on a support receipt and display the card number as `***1234`.
+Keep the transaction reference on a support receipt and display the card number as `***1234`. The synthetic output is `{"transactionRef":"TX-DEMO-1","cardNumber":"***1234"}`. [View the banking and financial services policy example](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/industry-use-cases.md#banking-and-financial-services--banking)
 
 ### Insurance
 
-Share the claim reference with an external review queue and replace the beneficiary name with `[REDACTED]`.
+Share the claim reference with an external review queue and replace the beneficiary name with `[REDACTED]`. [View the insurance policy example](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/industry-use-cases.md#insurance--insurance)
 
 ### Healthcare
 
-Send appointment status to reporting, redact the patient ID, and exclude unapproved clinical notes and contact fields.
+Send appointment status to reporting, redact the patient ID, and exclude unapproved clinical notes and contact fields. An example reporting record is `{"appointmentStatus":"checked-in","patientId":"[REDACTED]"}`. [View the healthcare policy example](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/industry-use-cases.md#healthcare--healthcare)
 
 ### E-commerce
 
-Return the order ID in a support summary and mask the customer email as `d***@example.test`.
+Return the order ID in a support summary and mask the customer email as `d***@example.test`. [View the e-commerce policy example](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/industry-use-cases.md#e-commerce--ecommerce)
 
 ### Retail
 
-Show points activity on a loyalty kiosk and expose only the last four characters of the loyalty ID.
+Show points activity on a loyalty kiosk and expose only the last four characters of the loyalty ID. [View the retail policy example](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/industry-use-cases.md#retail--retail)
 
 ### Human resources
 
-Keep job family in an employee view and redact salary when the authenticated role falls outside authorized HR.
+Keep job family in an employee view and redact salary when the authenticated role falls outside authorized HR. [View the human resources policy example](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/industry-use-cases.md#human-resources--hr)
 
 ### Recruitment
 
-Share a candidate's pipeline stage with the hiring panel and remove the candidate's phone number.
+Share a candidate's pipeline stage with the hiring panel and remove the candidate's phone number. [View the recruitment policy example](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/industry-use-cases.md#recruitment--recruitment)
 
 ### Education
 
-Send enrollment status to the program coordinator with a partial student reference.
+Send enrollment status to the program coordinator with a partial student reference. [View the education policy example](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/industry-use-cases.md#education--education)
 
 ### Travel
 
-Keep the booking reference for support and show only a short suffix of the passport number.
+Keep the booking reference for support and show only a short suffix of the passport number. [View the travel policy example](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/industry-use-cases.md#travel--travel)
 
 ### Hospitality
 
-Send room readiness to housekeeping and omit the guest email from that view.
+Send room readiness to housekeeping and omit the guest email from that view. [View the hospitality policy example](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/industry-use-cases.md#hospitality--hospitality)
 
 ### Government and public services
 
-Show application stage to the service desk and redact citizen identifiers.
+Show application stage to the service desk and redact citizen identifiers. [View the government and public services policy example](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/industry-use-cases.md#government--government)
 
 ### Telecommunications
 
-Show line activation status with a partially masked subscriber reference.
+Show line activation status with a partially masked subscriber reference. [View the telecommunications policy example](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/industry-use-cases.md#telecommunications--telecommunications)
 
 ### Manufacturing
 
-Share production status with a vendor and replace the contract price with `withheld`.
+Share production status with a vendor and replace the contract price with `withheld`. [View the manufacturing policy example](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/industry-use-cases.md#manufacturing--manufacturing)
 
 ### Logistics
 
-Send the shipment status to a warehouse display and omit the delivery address.
+Send the shipment status to a warehouse display and omit the delivery address. [View the logistics policy example](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/industry-use-cases.md#logistics--logistics)
 
 ### Legal services
 
-Share matter status with billing and redact the client name.
+Share matter status with billing and redact the client name. [View the legal services policy example](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/industry-use-cases.md#legal-services--legal)
 
 ### Real estate
 
-Export listing workflow status for reporting and remove the owner's contact field.
+Export listing workflow status for reporting and remove the owner's contact field. [View the real estate policy example](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/industry-use-cases.md#real-estate--real-estate)
 
 ### SaaS
 
-Send the incident ID to support and remove the access token from tenant diagnostic records.
+Send the incident ID to support and remove the access token from tenant diagnostic records. A diagnostic record with an access token becomes `{"incident":"INC-DEMO"}`. [View the SaaS policy example](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/industry-use-cases.md#saas--saas)
 
 ### Cybersecurity
 
-Keep the authentication event name and redact the authorization header before writing the structured log.
+Keep the authentication event name and redact the authorization header before writing the structured log. [View the cybersecurity policy example](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/industry-use-cases.md#cybersecurity--cybersecurity)
 
 ### Data analytics
 
-Keep the event type and fully mask the source IP address before exporting a row.
+Keep the event type and fully mask the source IP address before exporting a row. [View the data analytics policy example](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/industry-use-cases.md#data-analytics--data-analytics)
 
 ### AI agents
 
-Keep the tool action and remove the customer email before sending the tool result into a model request.
+Keep the tool action and remove the customer email before sending the tool result into a model request. [View the AI agents policy example](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/industry-use-cases.md#ai-agents--ai-agents)
 
 ## JavaScript and TypeScript API
 
 Import `createMasker` from `data-mask-policy` in Node.js. TypeScript declarations cover the policy, input, outputs, and typed errors. Use `maskObject(data, policy)` for a one-off call, or reuse `createMasker(policy).apply(data)` in a request handler. CommonJS consumers can use `require('data-mask-policy')`. Use `applyWithReport` when you need the masked value and aggregate diagnostics.
 
+[Open the JavaScript and TypeScript API reference](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/api-javascript.md)
+
+```js
+import { createMasker } from 'data-mask-policy';
+
+const masker = createMasker({
+  schemaVersion: 1,
+  rules: [{ id: 'strip-token', path: 'token', strategy: 'remove' }],
+});
+const { data, report } = masker.applyWithReport({ id: 7, token: 'synthetic' });
+console.log(data, report.removedFields); // { id: 7 } 1
+```
+
 ## Python API
 
 Import `create_masker` from `data_mask_policy`. Use `mask_object(data, policy)` for a one-off call, or reuse `create_masker(policy).apply(data, context=...)` in a service or export job. `apply_with_report` returns the sanitized value and aggregate diagnostics. The package ships Python type information.
+
+[Open the Python API reference](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/api-python.md)
+
+```python
+from data_mask_policy import create_masker
+
+masker = create_masker({
+    "schemaVersion": 1,
+    "rules": [{"id": "strip-token", "path": "token", "strategy": "remove"}],
+})
+result = masker.apply_with_report({"id": 7, "token": "synthetic"})
+print(result["data"], result["report"]["removedFields"])  # {'id': 7} 1
+```
 
 ## Policy reference
 
 A policy declares `schemaVersion: 1` and a list of rules. Each rule names a path, such as `orders[*].email`, and a strategy. Preserve mode carries unmatched fields through. Set `defaultAction: "remove"` and use `allowPaths` to keep only explicitly approved output fields. Use required rules to fail when a field must be present.
 
+[Read the policy reference](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/policy-reference.md)
+
 ### Context-aware masking
 
-Use application-verified facts such as the role from an authenticated session.
+Use application-verified facts such as the role from an authenticated session. [Read the context and precedence rules](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/specification/semantics.md#context-and-precedence)
 
 ```js
 import { createMasker } from 'data-mask-policy';
@@ -170,15 +200,23 @@ Comparisons fail closed if a required context attribute is missing. Python passe
 
 Use the Draft 2020-12 schema in an editor or CI check to catch malformed policy documents. The runtime adds validation for rule overlap, path restrictions, registered strategies, and configured limits.
 
+[Open the policy JSON Schema](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/specification/policy-schema.json)
+
 ## Shared semantics
 
 A policy uses the same field-path grammar, conditions, strategy options, and precedence in both runtimes. Array indexes refer to the original input. Active rules that match the same target require distinct priorities, and the highest priority wins. Required matches, strict projection, and missing trusted context follow the same rules in JavaScript and Python.
+
+[Read the shared policy semantics](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/specification/semantics.md)
 
 ## Masking strategies
 
 Use `redact` to replace a value with a redaction marker, `remove` to drop a field, and `replace` to substitute a constant. Full, partial, prefix, and suffix masking control how much of a value stays visible. Email, phone, card, name, identifier, account, IP, and regional presets provide field-specific defaults.
 
+[See the masking strategy options and defaults](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/masking-strategies.md)
+
 ### Trusted custom strategies
+
+[See custom strategies and typed errors](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/api-python.md#custom-strategy-and-errors).
 
 ```python
 from data_mask_policy import create_masker
@@ -199,6 +237,8 @@ print(custom.apply({"ref": "DEMO0123"}))  # {'ref': 'REF-***123'}
 
 Compile the policy during startup and apply it just before sending an API response, logging an event, exporting a row, or submitting structured data to a model. The runnable examples cover Express, Fastify, NestJS, Next.js, GraphQL, and Pino on Node.js, plus FastAPI, Django, Flask, Pandas, and PySpark in Python. Use application-verified context for role-based rules.
 
+[Open the framework integration guide](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/integrations.md)
+
 ### Apply a policy at an HTTP response boundary
 
 1. List the fields the destination actually needs and choose a default action. Use strict projection for a public API, outbound event, or other fixed output contract.
@@ -206,7 +246,7 @@ Compile the policy during startup and apply it just before sending an API respon
 3. Apply the policy before serializing a response, writing a log, exporting a row, or sending structured data to an AI tool.
 4. If masking fails, stop the response or export. Test the expected output with synthetic records, including a record with a new field and a record with missing context.
 
-The following Node.js example adapts a compiled masker to an HTTP response. For an Express or Fastify app, use the same boundary before your framework writes the JSON body.
+The following Node.js example adapts a compiled masker to an HTTP response. For an Express or Fastify app, use the same boundary before your framework writes the JSON body. [See the JavaScript framework examples](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/integrations.md#javascript)
 
 ```js
 import { createMasker, MaskError } from 'data-mask-policy';
@@ -236,37 +276,55 @@ console.log(serializeCustomer({ id: 7, email: 'demo@example.test', token: 'synth
 
 The benchmark report records median and tail latency for single values, compiled policy reuse, strict projection, diagnostic reports, and batches. The compiled one-record benchmark measured a median of 31.5 µs on Node.js and 92.0 µs on CPython in the documented test environment. Use the benchmark scripts to measure your own payload shapes and policy sizes.
 
+[See the benchmark results and how to reproduce them](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/performance.md)
+
 ## Troubleshooting
 
 For `INVALID_CONTEXT`, check that the application supplies the expected trusted attributes. For `MISSING_REQUIRED_FIELD`, check the path against a synthetic copy of the expected record shape. If strict projection removes a field you expected, review the allowlist and matched-rule report. Return a controlled error when masking fails.
+
+[Look up error codes and troubleshooting steps](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/troubleshooting.md)
 
 ## Architecture
 
 The TypeScript and Python engines compile the same JSON policy format into reusable maskers. They resolve paths and trusted conditions, apply the configured transformations, and return a separate sanitized value. The shared fixtures compare output and error codes across the two engines.
 
+[Read how the two policy engines are structured](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/architecture.md)
+
 ## Adoption guide
 
 Start with one outbound flow, such as support responses or structured logs. Inventory its fields, define the output allowlist, and add synthetic fixtures for ordinary and elevated roles, missing fields, and newly added fields. Store the policy with the service and reuse the fixture suite wherever the policy runs.
+
+[Read the adoption guide](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/adoption.md)
 
 ## Security boundaries
 
 Apply masking before a payload reaches a logger, serializer, export, or external provider. Keep authorization in the host application and pass verified context to policy rules. Review custom strategies as application code and keep identifying data out of rule IDs and diagnostics. Partially masked values can still identify people.
 
+[Review the security boundaries](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/security.md)
+
 ## Contributing
 
 Use synthetic records in bug reports and tests. For policy behavior changes, add or update shared fixtures and run the documentation and conformance checks for both runtimes before opening a pull request.
+
+[Read the contribution and test instructions](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/CONTRIBUTING.md)
 
 ## Code of Conduct
 
 Treat contributors respectfully, give constructive technical feedback, and protect people's privacy. Raise conduct concerns privately with a maintainer and keep personal details out of public issues.
 
+[Read the full Code of Conduct](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/CODE_OF_CONDUCT.md)
+
 ## Security reporting
 
 Report vulnerabilities through GitHub's private vulnerability reporting form. Include the affected version, runtime, expected behavior, and a minimal synthetic reproduction. Keep credentials and customer data out of the report.
 
+[Read the security reporting policy](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/SECURITY.md) · [Open a private vulnerability report](https://github.com/mkkotcherla/data-mask-policy/security/advisories/new)
+
 ## MIT license
 
 The MIT license permits use, modification, and redistribution, including in commercial software. Preserve the copyright and permission notice when distributing the software.
+
+[Read the MIT license](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/LICENSE)
 
 ## Author
 
