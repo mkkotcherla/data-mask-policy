@@ -1,0 +1,43 @@
+"""Execute the published README and API examples against the local build."""
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+FENCE = re.compile(r"^\x60{3}(js|python)\n(.*?)^\x60{3}$", re.M | re.S)
+EXPECTATIONS = {
+    "README.md": [
+        ("d***@example.test", "orders"), ("d***@example.test", "orders"),
+        ("[REDACTED]", "salary"), ("REF-***123",), ("statusCode: 200", "d***@example.test"),
+    ],
+    "docs/api-javascript.md": [
+        ("true", "d***@example.test", "1"), ("10+", "MISSING_REQUIRED_FIELD 0"), ("***1234", "**二"),
+    ],
+    "docs/api-python.md": [
+        ("True", "d***@example.test", "1"), ("10+", "MISSING_REQUIRED_FIELD 0"), ("***1234", "**二"), ("id", "7"),
+    ],
+    "docs/industry-use-cases.md": [("TX-DEMO-1", "***1234"), ("TX-DEMO-1", "***1234")],
+}
+
+
+def main():
+    count = 0
+    for name, expectations in EXPECTATIONS.items():
+        blocks = FENCE.findall((ROOT / name).read_text())
+        assert len(blocks) == len(expectations), name
+        for (language, source), expected in zip(blocks, expectations):
+            command = ["node", "--input-type=module"] if language == "js" else [sys.executable, "-"]
+            result = subprocess.run(
+                command, input=source, encoding="utf-8", capture_output=True, cwd=ROOT,
+                env={**os.environ, "PYTHONPATH": str(ROOT / "python")}, check=False,
+            )
+            if result.returncode or any(item not in result.stdout for item in expected):
+                raise SystemExit(f"{name} failed to produce its documented output:\n{result.stderr}")
+            count += 1
+    print(f"{count} README, API and industry code blocks executed with expected output.")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,17 @@
+name: Bug report
+description: Report reproducible behavior in the JavaScript or Python package
+body:
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Include the package version and your Node.js or Python version.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: Provide a minimal example with synthetic data, plus expected and actual output or error codes.
+    validations:
+      required: true

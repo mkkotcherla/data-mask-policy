@@ -1,0 +1,30 @@
+{
+  "name": "data-mask-policy-js-examples",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node --test verify.test.mjs",
+    "prisma:generate": "prisma generate"
+  },
+  "dependencies": {
+    "@langchain/core": "1.5.2",
+    "@nestjs/common": "11.2.12",
+    "@nestjs/core": "11.2.12",
+    "@nestjs/platform-express": "11.2.12",
+    "@prisma/client": "6.19.3",
+    "express": "5.3.0",
+    "fastify": "5.12.8",
+    "graphql": "16.15.0",
+    "mongodb": "6.22.0",
+    "next": "15.5.29",
+    "pg": "8.23.1",
+    "pino": "10.4.0",
+    "prisma": "6.19.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2",
+    "winston": "3.19.0"
+  },
+  "private": true,
+  "type": "module"
+}

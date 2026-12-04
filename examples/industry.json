@@ -1,0 +1,607 @@
+[
+  {
+    "name": "banking",
+    "policy": {
+      "schemaVersion": 1,
+      "id": "banking",
+      "version": "1.0.0",
+      "defaultAction": "remove",
+      "allowPaths": [
+        "transactionRef",
+        "cardNumber"
+      ],
+      "rules": [
+        {
+          "id": "banking-protect",
+          "path": "cardNumber",
+          "strategy": "card",
+          "required": true
+        }
+      ]
+    },
+    "data": {
+      "transactionRef": "TX-DEMO-1",
+      "cardNumber": "0000000000001234",
+      "newInternalField": "synthetic internal detail"
+    },
+    "output": {
+      "transactionRef": "TX-DEMO-1",
+      "cardNumber": "***1234"
+    }
+  },
+  {
+    "name": "insurance",
+    "policy": {
+      "schemaVersion": 1,
+      "id": "insurance",
+      "version": "1.0.0",
+      "defaultAction": "remove",
+      "allowPaths": [
+        "claimRef",
+        "beneficiaryName"
+      ],
+      "rules": [
+        {
+          "id": "insurance-protect",
+          "path": "beneficiaryName",
+          "strategy": "redact",
+          "required": true
+        }
+      ]
+    },
+    "data": {
+      "claimRef": "CL-DEMO-1",
+      "beneficiaryName": "Synthetic Beneficiary",
+      "newInternalField": "synthetic internal detail"
+    },
+    "output": {
+      "claimRef": "CL-DEMO-1",
+      "beneficiaryName": "[REDACTED]"
+    }
+  },
+  {
+    "name": "healthcare",
+    "policy": {
+      "schemaVersion": 1,
+      "id": "healthcare",
+      "version": "1.0.0",
+      "defaultAction": "remove",
+      "allowPaths": [
+        "appointmentStatus",
+        "patientId"
+      ],
+      "rules": [
+        {
+          "id": "healthcare-protect",
+          "path": "patientId",
+          "strategy": "redact",
+          "required": true
+        }
+      ]
+    },
+    "data": {
+      "appointmentStatus": "checked-in",
+      "patientId": "PAT-DEMO-0001",
+      "newInternalField": "synthetic internal detail"
+    },
+    "output": {
+      "appointmentStatus": "checked-in",
+      "patientId": "[REDACTED]"
+    }
+  },
+  {
+    "name": "ecommerce",
+    "policy": {
+      "schemaVersion": 1,
+      "id": "ecommerce",
+      "version": "1.0.0",
+      "defaultAction": "remove",
+      "allowPaths": [
+        "orderId",
+        "email"
+      ],
+      "rules": [
+        {
+          "id": "ecommerce-protect",
+          "path": "email",
+          "strategy": "email",
+          "required": true
+        }
+      ]
+    },
+    "data": {
+      "orderId": "ORDER-DEMO",
+      "email": "demo@example.test",
+      "newInternalField": "synthetic internal detail"
+    },
+    "output": {
+      "orderId": "ORDER-DEMO",
+      "email": "d***@example.test"
+    }
+  },
+  {
+    "name": "retail",
+    "policy": {
+      "schemaVersion": 1,
+      "id": "retail",
+      "version": "1.0.0",
+      "defaultAction": "remove",
+      "allowPaths": [
+        "activity",
+        "loyaltyId"
+      ],
+      "rules": [
+        {
+          "id": "retail-protect",
+          "path": "loyaltyId",
+          "strategy": "identifier",
+          "required": true
+        }
+      ]
+    },
+    "data": {
+      "activity": "points-earned",
+      "loyaltyId": "LOYALTY-0123",
+      "newInternalField": "synthetic internal detail"
+    },
+    "output": {
+      "activity": "points-earned",
+      "loyaltyId": "***0123"
+    }
+  },
+  {
+    "name": "hr",
+    "policy": {
+      "schemaVersion": 1,
+      "id": "hr",
+      "version": "1.0.0",
+      "defaultAction": "remove",
+      "allowPaths": [
+        "jobFamily",
+        "salary"
+      ],
+      "rules": [
+        {
+          "id": "hr-protect",
+          "path": "salary",
+          "strategy": "redact",
+          "required": true,
+          "when": {
+            "field": "role",
+            "operator": "notEquals",
+            "value": "authorized-hr"
+          }
+        }
+      ]
+    },
+    "data": {
+      "jobFamily": "engineering",
+      "salary": 120000,
+      "newInternalField": "synthetic internal detail"
+    },
+    "output": {
+      "jobFamily": "engineering",
+      "salary": "[REDACTED]"
+    },
+    "context": {
+      "role": "staff"
+    }
+  },
+  {
+    "name": "recruitment",
+    "policy": {
+      "schemaVersion": 1,
+      "id": "recruitment",
+      "version": "1.0.0",
+      "defaultAction": "remove",
+      "allowPaths": [
+        "stage",
+        "candidatePhone"
+      ],
+      "rules": [
+        {
+          "id": "recruitment-protect",
+          "path": "candidatePhone",
+          "strategy": "remove",
+          "required": true
+        }
+      ]
+    },
+    "data": {
+      "stage": "screen",
+      "candidatePhone": "000-000-1234",
+      "newInternalField": "synthetic internal detail"
+    },
+    "output": {
+      "stage": "screen"
+    }
+  },
+  {
+    "name": "education",
+    "policy": {
+      "schemaVersion": 1,
+      "id": "education",
+      "version": "1.0.0",
+      "defaultAction": "remove",
+      "allowPaths": [
+        "enrollmentStatus",
+        "studentId"
+      ],
+      "rules": [
+        {
+          "id": "education-protect",
+          "path": "studentId",
+          "strategy": "identifier",
+          "required": true
+        }
+      ]
+    },
+    "data": {
+      "enrollmentStatus": "active",
+      "studentId": "STU-0123",
+      "newInternalField": "synthetic internal detail"
+    },
+    "output": {
+      "enrollmentStatus": "active",
+      "studentId": "***0123"
+    }
+  },
+  {
+    "name": "travel",
+    "policy": {
+      "schemaVersion": 1,
+      "id": "travel",
+      "version": "1.0.0",
+      "defaultAction": "remove",
+      "allowPaths": [
+        "bookingRef",
+        "passport"
+      ],
+      "rules": [
+        {
+          "id": "travel-protect",
+          "path": "passport",
+          "strategy": "passport",
+          "required": true
+        }
+      ]
+    },
+    "data": {
+      "bookingRef": "BOOK-DEMO",
+      "passport": "PASS-0001",
+      "newInternalField": "synthetic internal detail"
+    },
+    "output": {
+      "bookingRef": "BOOK-DEMO",
+      "passport": "***001"
+    }
+  },
+  {
+    "name": "hospitality",
+    "policy": {
+      "schemaVersion": 1,
+      "id": "hospitality",
+      "version": "1.0.0",
+      "defaultAction": "remove",
+      "allowPaths": [
+        "roomStatus",
+        "guestEmail"
+      ],
+      "rules": [
+        {
+          "id": "hospitality-protect",
+          "path": "guestEmail",
+          "strategy": "remove",
+          "required": true
+        }
+      ]
+    },
+    "data": {
+      "roomStatus": "ready",
+      "guestEmail": "guest@example.test",
+      "newInternalField": "synthetic internal detail"
+    },
+    "output": {
+      "roomStatus": "ready"
+    }
+  },
+  {
+    "name": "government",
+    "policy": {
+      "schemaVersion": 1,
+      "id": "government",
+      "version": "1.0.0",
+      "defaultAction": "remove",
+      "allowPaths": [
+        "status",
+        "citizenId"
+      ],
+      "rules": [
+        {
+          "id": "government-protect",
+          "path": "citizenId",
+          "strategy": "redact",
+          "required": true
+        }
+      ]
+    },
+    "data": {
+      "status": "in-review",
+      "citizenId": "000000001234",
+      "newInternalField": "synthetic internal detail"
+    },
+    "output": {
+      "status": "in-review",
+      "citizenId": "[REDACTED]"
+    }
+  },
+  {
+    "name": "telecommunications",
+    "policy": {
+      "schemaVersion": 1,
+      "id": "telecommunications",
+      "version": "1.0.0",
+      "defaultAction": "remove",
+      "allowPaths": [
+        "activation",
+        "subscriberRef"
+      ],
+      "rules": [
+        {
+          "id": "telecommunications-protect",
+          "path": "subscriberRef",
+          "strategy": "identifier",
+          "required": true
+        }
+      ]
+    },
+    "data": {
+      "activation": "pending",
+      "subscriberRef": "SUB-0123",
+      "newInternalField": "synthetic internal detail"
+    },
+    "output": {
+      "activation": "pending",
+      "subscriberRef": "***0123"
+    }
+  },
+  {
+    "name": "manufacturing",
+    "policy": {
+      "schemaVersion": 1,
+      "id": "manufacturing",
+      "version": "1.0.0",
+      "defaultAction": "remove",
+      "allowPaths": [
+        "lineStatus",
+        "contractPrice"
+      ],
+      "rules": [
+        {
+          "id": "manufacturing-protect",
+          "path": "contractPrice",
+          "strategy": "replace",
+          "required": true,
+          "options": {
+            "replacement": "withheld"
+          }
+        }
+      ]
+    },
+    "data": {
+      "lineStatus": "scheduled",
+      "contractPrice": 7300,
+      "newInternalField": "synthetic internal detail"
+    },
+    "output": {
+      "lineStatus": "scheduled",
+      "contractPrice": "withheld"
+    }
+  },
+  {
+    "name": "logistics",
+    "policy": {
+      "schemaVersion": 1,
+      "id": "logistics",
+      "version": "1.0.0",
+      "defaultAction": "remove",
+      "allowPaths": [
+        "shipmentStatus",
+        "deliveryAddress"
+      ],
+      "rules": [
+        {
+          "id": "logistics-protect",
+          "path": "deliveryAddress",
+          "strategy": "remove",
+          "required": true
+        }
+      ]
+    },
+    "data": {
+      "shipmentStatus": "in-transit",
+      "deliveryAddress": "Synthetic dock address",
+      "newInternalField": "synthetic internal detail"
+    },
+    "output": {
+      "shipmentStatus": "in-transit"
+    }
+  },
+  {
+    "name": "legal",
+    "policy": {
+      "schemaVersion": 1,
+      "id": "legal",
+      "version": "1.0.0",
+      "defaultAction": "remove",
+      "allowPaths": [
+        "matterStatus",
+        "clientName"
+      ],
+      "rules": [
+        {
+          "id": "legal-protect",
+          "path": "clientName",
+          "strategy": "redact",
+          "required": true
+        }
+      ]
+    },
+    "data": {
+      "matterStatus": "opened",
+      "clientName": "Synthetic Client",
+      "newInternalField": "synthetic internal detail"
+    },
+    "output": {
+      "matterStatus": "opened",
+      "clientName": "[REDACTED]"
+    }
+  },
+  {
+    "name": "real-estate",
+    "policy": {
+      "schemaVersion": 1,
+      "id": "real-estate",
+      "version": "1.0.0",
+      "defaultAction": "remove",
+      "allowPaths": [
+        "listingStatus",
+        "ownerContact"
+      ],
+      "rules": [
+        {
+          "id": "real-estate-protect",
+          "path": "ownerContact",
+          "strategy": "remove",
+          "required": true
+        }
+      ]
+    },
+    "data": {
+      "listingStatus": "draft",
+      "ownerContact": "owner@example.test",
+      "newInternalField": "synthetic internal detail"
+    },
+    "output": {
+      "listingStatus": "draft"
+    }
+  },
+  {
+    "name": "saas",
+    "policy": {
+      "schemaVersion": 1,
+      "id": "saas",
+      "version": "1.0.0",
+      "defaultAction": "remove",
+      "allowPaths": [
+        "incident",
+        "token"
+      ],
+      "rules": [
+        {
+          "id": "saas-protect",
+          "path": "token",
+          "strategy": "remove",
+          "required": true
+        }
+      ]
+    },
+    "data": {
+      "incident": "INC-DEMO",
+      "token": "synthetic-token",
+      "newInternalField": "synthetic internal detail"
+    },
+    "output": {
+      "incident": "INC-DEMO"
+    }
+  },
+  {
+    "name": "cybersecurity",
+    "policy": {
+      "schemaVersion": 1,
+      "id": "cybersecurity",
+      "version": "1.0.0",
+      "defaultAction": "remove",
+      "allowPaths": [
+        "event",
+        "authorization"
+      ],
+      "rules": [
+        {
+          "id": "cybersecurity-protect",
+          "path": "authorization",
+          "strategy": "redact",
+          "required": true
+        }
+      ]
+    },
+    "data": {
+      "event": "authentication",
+      "authorization": "Bearer synthetic-placeholder",
+      "newInternalField": "synthetic internal detail"
+    },
+    "output": {
+      "event": "authentication",
+      "authorization": "[REDACTED]"
+    }
+  },
+  {
+    "name": "ai-agents",
+    "policy": {
+      "schemaVersion": 1,
+      "id": "ai-agents",
+      "version": "1.0.0",
+      "defaultAction": "remove",
+      "allowPaths": [
+        "action",
+        "customerEmail"
+      ],
+      "rules": [
+        {
+          "id": "ai-agents-protect",
+          "path": "customerEmail",
+          "strategy": "remove",
+          "required": true
+        }
+      ]
+    },
+    "data": {
+      "action": "lookup-status",
+      "customerEmail": "demo@example.test",
+      "newInternalField": "synthetic internal detail"
+    },
+    "output": {
+      "action": "lookup-status"
+    }
+  },
+  {
+    "name": "data-analytics",
+    "policy": {
+      "schemaVersion": 1,
+      "id": "data-analytics",
+      "version": "1.0.0",
+      "defaultAction": "remove",
+      "allowPaths": [
+        "eventType",
+        "userIp"
+      ],
+      "rules": [
+        {
+          "id": "data-analytics-protect",
+          "path": "userIp",
+          "strategy": "ip",
+          "required": true
+        }
+      ]
+    },
+    "data": {
+      "eventType": "view",
+      "userIp": "192.0.2.5",
+      "newInternalField": "synthetic internal detail"
+    },
+    "output": {
+      "eventType": "view",
+      "userIp": "***"
+    }
+  }
+]

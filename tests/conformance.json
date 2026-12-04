@@ -1,0 +1,1711 @@
+[
+  {
+    "name": "partial",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "partial",
+          "path": "secret",
+          "strategy": "partial"
+        }
+      ]
+    },
+    "data": {
+      "secret": "abcdef"
+    },
+    "output": {
+      "secret": "***cdef"
+    }
+  },
+  {
+    "name": "prefix",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "prefix",
+          "path": "secret",
+          "strategy": "prefix"
+        }
+      ]
+    },
+    "data": {
+      "secret": "abcdef"
+    },
+    "output": {
+      "secret": "***cdef"
+    }
+  },
+  {
+    "name": "suffix",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "suffix",
+          "path": "secret",
+          "strategy": "suffix"
+        }
+      ]
+    },
+    "data": {
+      "secret": "abcdef"
+    },
+    "output": {
+      "secret": "abcd***"
+    }
+  },
+  {
+    "name": "full",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "full",
+          "path": "secret",
+          "strategy": "full"
+        }
+      ]
+    },
+    "data": {
+      "secret": "abcdef"
+    },
+    "output": {
+      "secret": "***"
+    }
+  },
+  {
+    "name": "phone",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "phone",
+          "path": "secret",
+          "strategy": "phone"
+        }
+      ]
+    },
+    "data": {
+      "secret": "5550001234"
+    },
+    "output": {
+      "secret": "***1234"
+    }
+  },
+  {
+    "name": "card",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "card",
+          "path": "secret",
+          "strategy": "card"
+        }
+      ]
+    },
+    "data": {
+      "secret": "0000000000001234"
+    },
+    "output": {
+      "secret": "***1234"
+    }
+  },
+  {
+    "name": "name",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "name",
+          "path": "secret",
+          "strategy": "name"
+        }
+      ]
+    },
+    "data": {
+      "secret": "\u674e\u5c0f\u660e"
+    },
+    "output": {
+      "secret": "\u674e***"
+    }
+  },
+  {
+    "name": "identifier",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "identifier",
+          "path": "secret",
+          "strategy": "identifier"
+        }
+      ]
+    },
+    "data": {
+      "secret": "ID-1234"
+    },
+    "output": {
+      "secret": "***1234"
+    }
+  },
+  {
+    "name": "account",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "account",
+          "path": "secret",
+          "strategy": "account"
+        }
+      ]
+    },
+    "data": {
+      "secret": "AC-1234"
+    },
+    "output": {
+      "secret": "***1234"
+    }
+  },
+  {
+    "name": "aadhaar",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "aadhaar",
+          "path": "secret",
+          "strategy": "aadhaar"
+        }
+      ]
+    },
+    "data": {
+      "secret": "000000001234"
+    },
+    "output": {
+      "secret": "***1234"
+    }
+  },
+  {
+    "name": "pan",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "pan",
+          "path": "secret",
+          "strategy": "pan"
+        }
+      ]
+    },
+    "data": {
+      "secret": "AAAAA0000Z"
+    },
+    "output": {
+      "secret": "***0Z"
+    }
+  },
+  {
+    "name": "ssn",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "ssn",
+          "path": "secret",
+          "strategy": "ssn"
+        }
+      ]
+    },
+    "data": {
+      "secret": "000-00-0000"
+    },
+    "output": {
+      "secret": "***0000"
+    }
+  },
+  {
+    "name": "sin",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "sin",
+          "path": "secret",
+          "strategy": "sin"
+        }
+      ]
+    },
+    "data": {
+      "secret": "000000000"
+    },
+    "output": {
+      "secret": "***000"
+    }
+  },
+  {
+    "name": "passport",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "passport",
+          "path": "secret",
+          "strategy": "passport"
+        }
+      ]
+    },
+    "data": {
+      "secret": "X0000000"
+    },
+    "output": {
+      "secret": "***000"
+    }
+  },
+  {
+    "name": "iban",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "iban",
+          "path": "secret",
+          "strategy": "iban"
+        }
+      ]
+    },
+    "data": {
+      "secret": "XX00TEST1234"
+    },
+    "output": {
+      "secret": "***1234"
+    }
+  },
+  {
+    "name": "email",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "email",
+          "path": "secret",
+          "strategy": "email"
+        }
+      ]
+    },
+    "data": {
+      "secret": "synthetic@example.test"
+    },
+    "output": {
+      "secret": "s***@example.test"
+    }
+  },
+  {
+    "name": "ip",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "ip",
+          "path": "secret",
+          "strategy": "ip"
+        }
+      ]
+    },
+    "data": {
+      "secret": "2001:db8::1"
+    },
+    "output": {
+      "secret": "***"
+    }
+  },
+  {
+    "name": "redact",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "redact",
+          "path": "secret",
+          "strategy": "redact"
+        }
+      ]
+    },
+    "data": {
+      "secret": "secret"
+    },
+    "output": {
+      "secret": "[REDACTED]"
+    }
+  },
+  {
+    "name": "remove",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "remove",
+          "path": "secret",
+          "strategy": "remove"
+        }
+      ]
+    },
+    "data": {
+      "secret": "secret"
+    },
+    "output": {}
+  },
+  {
+    "name": "replace",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "replace",
+          "path": "secret",
+          "strategy": "replace",
+          "options": {
+            "replacement": {
+              "state": "withheld"
+            }
+          }
+        }
+      ]
+    },
+    "data": {
+      "secret": "secret"
+    },
+    "output": {
+      "secret": {
+        "state": "withheld"
+      }
+    }
+  },
+  {
+    "name": "Unicode code points",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "partial",
+          "path": "secret",
+          "strategy": "partial",
+          "options": {
+            "maskChar": "\ud83d\udfea",
+            "preserveLength": true,
+            "visiblePrefix": 1,
+            "visibleSuffix": 1
+          }
+        }
+      ]
+    },
+    "data": {
+      "secret": "\ud83e\udd89\u00e9\u4e2d\ud83e\uddea"
+    },
+    "output": {
+      "secret": "\ud83e\udd89\ud83d\udfea\ud83d\udfea\ud83e\uddea"
+    }
+  },
+  {
+    "name": "fixed mask",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "full",
+          "path": "secret",
+          "strategy": "full",
+          "options": {
+            "maskLength": 2,
+            "maskChar": "#"
+          }
+        }
+      ]
+    },
+    "data": {
+      "secret": "abc"
+    },
+    "output": {
+      "secret": "##"
+    }
+  },
+  {
+    "name": "constant redact",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "redact",
+          "path": "secret",
+          "strategy": "redact",
+          "options": {
+            "replacement": "[hidden]"
+          }
+        }
+      ]
+    },
+    "data": {
+      "secret": [
+        {
+          "sample": true
+        }
+      ]
+    },
+    "output": {
+      "secret": "[hidden]"
+    }
+  },
+  {
+    "name": "empty redacts",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "phone",
+          "path": "secret",
+          "strategy": "phone"
+        }
+      ]
+    },
+    "data": {
+      "secret": ""
+    },
+    "output": {
+      "secret": "[REDACTED]"
+    }
+  },
+  {
+    "name": "short masks never return original",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "phone",
+          "path": "secret",
+          "strategy": "phone"
+        }
+      ]
+    },
+    "data": {
+      "secret": "1234"
+    },
+    "output": {
+      "secret": "[REDACTED]"
+    }
+  },
+  {
+    "name": "email single local",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "email",
+          "path": "secret",
+          "strategy": "email"
+        }
+      ]
+    },
+    "data": {
+      "secret": "a@example.test"
+    },
+    "output": {
+      "secret": "[REDACTED]"
+    }
+  },
+  {
+    "name": "null and invalid values",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "phone",
+          "path": "items[*]",
+          "strategy": "phone"
+        }
+      ]
+    },
+    "data": {
+      "items": [
+        null,
+        4,
+        {}
+      ]
+    },
+    "output": {
+      "items": [
+        "[REDACTED]",
+        "[REDACTED]",
+        "[REDACTED]"
+      ]
+    }
+  },
+  {
+    "name": "strict invalid values",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "email",
+          "path": "secret",
+          "strategy": "email",
+          "options": {
+            "invalidInput": "error"
+          }
+        }
+      ]
+    },
+    "data": {
+      "secret": "invalid"
+    },
+    "error": "INVALID_VALUE"
+  },
+  {
+    "name": "nested arrays",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "redact",
+          "path": "[*][*].a",
+          "strategy": "redact"
+        }
+      ]
+    },
+    "data": [
+      [
+        {
+          "a": 5,
+          "b": 3
+        }
+      ]
+    ],
+    "output": [
+      [
+        {
+          "a": "[REDACTED]",
+          "b": 3
+        }
+      ]
+    ]
+  },
+  {
+    "name": "escaped path",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "redact",
+          "path": "a\\.b.c\\[x\\]\\\\z",
+          "strategy": "redact"
+        }
+      ]
+    },
+    "data": {
+      "a.b": {
+        "c[x]\\z": "hidden"
+      }
+    },
+    "output": {
+      "a.b": {
+        "c[x]\\z": "[REDACTED]"
+      }
+    }
+  },
+  {
+    "name": "stable indices",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "remove",
+          "path": "[0]",
+          "strategy": "remove"
+        },
+        {
+          "id": "redact",
+          "path": "[1]",
+          "strategy": "redact"
+        }
+      ]
+    },
+    "data": [
+      "x",
+      "y",
+      "z"
+    ],
+    "output": [
+      "[REDACTED]",
+      "z"
+    ]
+  },
+  {
+    "name": "priority beats specificity",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "redact",
+          "path": "[*]",
+          "strategy": "redact",
+          "priority": 1
+        },
+        {
+          "id": "full",
+          "path": "[0]",
+          "strategy": "full"
+        }
+      ]
+    },
+    "data": [
+      "data"
+    ],
+    "output": [
+      "[REDACTED]"
+    ]
+  },
+  {
+    "name": "conditional priority",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "redact",
+          "path": "[*]",
+          "strategy": "redact"
+        },
+        {
+          "id": "remove",
+          "path": "[0]",
+          "strategy": "remove",
+          "priority": 2,
+          "when": {
+            "field": "role",
+            "operator": "equals",
+            "value": "external"
+          }
+        }
+      ]
+    },
+    "data": [
+      "data"
+    ],
+    "output": [],
+    "context": {
+      "role": "external"
+    }
+  },
+  {
+    "name": "inactive priority falls back",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "redact",
+          "path": "[*]",
+          "strategy": "redact"
+        },
+        {
+          "id": "remove",
+          "path": "[0]",
+          "strategy": "remove",
+          "priority": 2,
+          "when": {
+            "field": "role",
+            "operator": "equals",
+            "value": "external"
+          }
+        }
+      ]
+    },
+    "data": [
+      "data"
+    ],
+    "output": [
+      "[REDACTED]"
+    ],
+    "context": {
+      "role": "staff"
+    }
+  },
+  {
+    "name": "condition groups",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "redact",
+          "path": "secret",
+          "strategy": "redact",
+          "when": {
+            "all": [
+              {
+                "field": "flag",
+                "operator": "exists"
+              },
+              {
+                "any": [
+                  {
+                    "field": "flag",
+                    "operator": "in",
+                    "value": [
+                      true,
+                      null
+                    ]
+                  },
+                  {
+                    "field": "role",
+                    "operator": "notIn",
+                    "value": [
+                      "staff"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "data": {
+      "secret": 123
+    },
+    "output": {
+      "secret": 123
+    },
+    "context": {
+      "role": "staff",
+      "flag": 1
+    }
+  },
+  {
+    "name": "null is present",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "redact",
+          "path": "secret",
+          "strategy": "redact",
+          "when": {
+            "field": "flag",
+            "operator": "exists"
+          }
+        }
+      ]
+    },
+    "data": {
+      "secret": 1
+    },
+    "output": {
+      "secret": "[REDACTED]"
+    },
+    "context": {
+      "flag": null
+    }
+  },
+  {
+    "name": "missing exists false",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "redact",
+          "path": "secret",
+          "strategy": "redact",
+          "when": {
+            "field": "flag",
+            "operator": "exists"
+          }
+        }
+      ]
+    },
+    "data": {
+      "secret": 1
+    },
+    "output": {
+      "secret": 1
+    }
+  },
+  {
+    "name": "missing context evaluates whole group",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "redact",
+          "path": "secret",
+          "strategy": "redact",
+          "when": {
+            "any": [
+              {
+                "field": "a",
+                "operator": "exists"
+              },
+              {
+                "field": "b",
+                "operator": "notEquals",
+                "value": "staff"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "data": {
+      "secret": 123
+    },
+    "error": "INVALID_CONTEXT",
+    "context": {
+      "a": true
+    }
+  },
+  {
+    "name": "invalid context",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "redact",
+          "path": "secret",
+          "strategy": "redact"
+        }
+      ]
+    },
+    "data": {
+      "secret": 1
+    },
+    "error": "INVALID_CONTEXT",
+    "context": {
+      "role": []
+    }
+  },
+  {
+    "name": "strict nested projection",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "email",
+          "path": "orders[*].email",
+          "strategy": "email"
+        },
+        {
+          "id": "redact",
+          "path": "orders[*].token",
+          "strategy": "redact"
+        }
+      ],
+      "defaultAction": "remove",
+      "allowPaths": [
+        "id",
+        "orders[*].email",
+        "orders[*].id",
+        "extras"
+      ]
+    },
+    "data": {
+      "id": 1,
+      "new": "private",
+      "orders": [
+        {
+          "email": "demo@example.test",
+          "id": 2,
+          "token": "raw"
+        },
+        {
+          "new": true
+        }
+      ],
+      "extras": {
+        "new": true
+      }
+    },
+    "output": {
+      "id": 1,
+      "orders": [
+        {
+          "email": "d***@example.test",
+          "id": 2
+        }
+      ],
+      "extras": {}
+    }
+  },
+  {
+    "name": "strict result objects rejected",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "replace",
+          "path": "secret",
+          "strategy": "replace",
+          "options": {
+            "replacement": {
+              "new": 1
+            }
+          }
+        }
+      ],
+      "defaultAction": "remove",
+      "allowPaths": [
+        "secret"
+      ]
+    },
+    "data": {
+      "secret": 1
+    },
+    "error": "INVALID_STRATEGY_RESULT"
+  },
+  {
+    "name": "strict empty policy",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [],
+      "defaultAction": "remove"
+    },
+    "data": {
+      "secret": 1
+    },
+    "output": {}
+  },
+  {
+    "name": "strict root scalar",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [],
+      "defaultAction": "remove"
+    },
+    "data": 42,
+    "output": null
+  },
+  {
+    "name": "safe numeric limits",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": []
+    },
+    "data": [
+      -9007199254740991,
+      9007199254740991,
+      0.125,
+      -0.0
+    ],
+    "output": [
+      -9007199254740991,
+      9007199254740991,
+      0.125,
+      0
+    ]
+  },
+  {
+    "name": "unsafe integer",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": []
+    },
+    "data": 9007199254740992,
+    "error": "UNSUPPORTED_INPUT"
+  },
+  {
+    "name": "required null matches",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "redact",
+          "path": "secret",
+          "strategy": "redact",
+          "required": true
+        }
+      ]
+    },
+    "data": {
+      "secret": null
+    },
+    "output": {
+      "secret": "[REDACTED]"
+    }
+  },
+  {
+    "name": "required missing",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "redact",
+          "path": "secret",
+          "strategy": "redact",
+          "required": true
+        }
+      ]
+    },
+    "data": {
+      "public": 1
+    },
+    "error": "MISSING_REQUIRED_FIELD"
+  },
+  {
+    "name": "path wrong type is missing",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "redact",
+          "path": "a[0]",
+          "strategy": "redact"
+        }
+      ]
+    },
+    "data": {
+      "a": {
+        "0": "field"
+      }
+    },
+    "output": {
+      "a": {
+        "0": "field"
+      }
+    }
+  },
+  {
+    "name": "unsafe input key",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": []
+    },
+    "data": {
+      "constructor": "value"
+    },
+    "error": "UNSUPPORTED_INPUT"
+  },
+  {
+    "name": "unpaired surrogate",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": []
+    },
+    "data": {
+      "sample": "\ud800"
+    },
+    "error": "UNSUPPORTED_INPUT"
+  },
+  {
+    "name": "no inherited traversal",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "redact",
+          "path": "toString",
+          "strategy": "redact",
+          "required": true
+        }
+      ]
+    },
+    "data": {},
+    "error": "MISSING_REQUIRED_FIELD"
+  },
+  {
+    "name": "wildcard cap",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "redact",
+          "path": "a[*]",
+          "strategy": "redact"
+        }
+      ]
+    },
+    "data": {
+      "a": [
+        1,
+        2
+      ]
+    },
+    "error": "WILDCARD_LIMIT_EXCEEDED",
+    "limits": {
+      "maxWildcardMatches": 1
+    }
+  },
+  {
+    "name": "depth cap",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": []
+    },
+    "data": [
+      [
+        [
+          []
+        ]
+      ]
+    ],
+    "error": "DEPTH_LIMIT_EXCEEDED",
+    "limits": {
+      "maxDepth": 2
+    }
+  },
+  {
+    "name": "node cap",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": []
+    },
+    "data": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "error": "NODE_LIMIT_EXCEEDED",
+    "limits": {
+      "maxNodes": 8
+    }
+  },
+  {
+    "name": "array cap",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": []
+    },
+    "data": [
+      0,
+      0,
+      0
+    ],
+    "error": "ARRAY_LIMIT_EXCEEDED",
+    "limits": {
+      "maxArrayLength": 2
+    }
+  },
+  {
+    "name": "string cap",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": []
+    },
+    "data": "xxxxxxxxxxxxxxxxxxxx",
+    "error": "STRING_LIMIT_EXCEEDED",
+    "limits": {
+      "maxStringLength": 15
+    }
+  },
+  {
+    "name": "text cap",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": []
+    },
+    "data": [
+      "xxxxxxxxxxxxxxxxxx",
+      "xxxxxxxxxxxxxxxxxx",
+      "xxxxxxxxxxxxxxxxxx"
+    ],
+    "error": "TEXT_LIMIT_EXCEEDED",
+    "limits": {
+      "maxTextSize": 48
+    }
+  },
+  {
+    "name": "work cap",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "redact",
+          "path": "a.b",
+          "strategy": "redact"
+        }
+      ]
+    },
+    "data": {
+      "a": {
+        "b": 1
+      }
+    },
+    "error": "WORK_LIMIT_EXCEEDED",
+    "limits": {
+      "maxWork": 2
+    }
+  },
+  {
+    "name": "invalid schema",
+    "policy": {
+      "schemaVersion": 2,
+      "rules": []
+    },
+    "data": {},
+    "error": "UNSUPPORTED_SCHEMA_VERSION",
+    "compileError": true
+  },
+  {
+    "name": "unknown fields",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [],
+      "metadata": true
+    },
+    "data": {},
+    "error": "INVALID_POLICY",
+    "compileError": true
+  },
+  {
+    "name": "unsafe path",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "redact",
+          "path": "a.__proto__",
+          "strategy": "redact"
+        }
+      ]
+    },
+    "data": {},
+    "error": "INVALID_PATH",
+    "compileError": true
+  },
+  {
+    "name": "malformed path",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "redact",
+          "path": "a[01]",
+          "strategy": "redact"
+        }
+      ]
+    },
+    "data": {},
+    "error": "INVALID_PATH",
+    "compileError": true
+  },
+  {
+    "name": "invalid escape",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "redact",
+          "path": "a\\q",
+          "strategy": "redact"
+        }
+      ]
+    },
+    "data": {},
+    "error": "INVALID_PATH",
+    "compileError": true
+  },
+  {
+    "name": "unknown strategy",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "other",
+          "path": "secret",
+          "strategy": "other"
+        }
+      ]
+    },
+    "data": {},
+    "error": "UNKNOWN_STRATEGY",
+    "compileError": true
+  },
+  {
+    "name": "invalid strategy options",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "replace",
+          "path": "secret",
+          "strategy": "replace"
+        }
+      ]
+    },
+    "data": {},
+    "error": "INVALID_STRATEGY_OPTIONS",
+    "compileError": true
+  },
+  {
+    "name": "invalid condition",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "redact",
+          "path": "secret",
+          "strategy": "redact",
+          "when": {
+            "any": []
+          }
+        }
+      ]
+    },
+    "data": {},
+    "error": "INVALID_CONTEXT",
+    "compileError": true
+  },
+  {
+    "name": "duplicate rule id",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "redact",
+          "path": "a",
+          "strategy": "redact"
+        },
+        {
+          "id": "redact",
+          "path": "b",
+          "strategy": "redact"
+        }
+      ]
+    },
+    "data": {},
+    "error": "INVALID_RULE",
+    "compileError": true
+  },
+  {
+    "name": "same priority overlaps",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "redact",
+          "path": "[*]",
+          "strategy": "redact"
+        },
+        {
+          "id": "remove",
+          "path": "[0]",
+          "strategy": "remove"
+        }
+      ]
+    },
+    "data": [],
+    "error": "POLICY_CONFLICT",
+    "compileError": true
+  },
+  {
+    "name": "ancestor conflict",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "redact",
+          "path": "a",
+          "strategy": "redact"
+        },
+        {
+          "id": "remove",
+          "path": "a.b",
+          "strategy": "remove",
+          "priority": 2
+        }
+      ]
+    },
+    "data": {},
+    "error": "POLICY_CONFLICT",
+    "compileError": true
+  },
+  {
+    "name": "ancestor allowlist conflict",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "redact",
+          "path": "a",
+          "strategy": "redact"
+        }
+      ],
+      "defaultAction": "remove",
+      "allowPaths": [
+        "a.b"
+      ]
+    },
+    "data": {},
+    "error": "POLICY_CONFLICT",
+    "compileError": true
+  },
+  {
+    "name": "rule cap",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "redact",
+          "path": "a",
+          "strategy": "redact"
+        },
+        {
+          "id": "remove",
+          "path": "b",
+          "strategy": "remove"
+        }
+      ]
+    },
+    "data": {},
+    "error": "POLICY_LIMIT_EXCEEDED",
+    "compileError": true,
+    "limits": {
+      "maxRules": 1
+    }
+  },
+  {
+    "name": "condition cap",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "redact",
+          "path": "secret",
+          "strategy": "redact",
+          "when": {
+            "all": [
+              {
+                "field": "a",
+                "operator": "exists"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "data": {},
+    "error": "POLICY_LIMIT_EXCEEDED",
+    "compileError": true,
+    "limits": {
+      "maxConditionDepth": 1
+    }
+  },
+  {
+    "name": "IP scoped addresses fail closed",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "rule",
+          "path": "ip",
+          "strategy": "ip",
+          "options": {
+            "invalidInput": "error"
+          }
+        }
+      ]
+    },
+    "data": {
+      "ip": "fe80::1%en0"
+    },
+    "error": "INVALID_VALUE"
+  },
+  {
+    "name": "IP malformed address redacts",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "rule",
+          "path": "ip",
+          "strategy": "ip"
+        }
+      ]
+    },
+    "data": {
+      "ip": "999.0.2.1"
+    },
+    "output": {
+      "ip": "[REDACTED]"
+    }
+  },
+  {
+    "name": "card rejects non-card characters",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "rule",
+          "path": "card",
+          "strategy": "card"
+        }
+      ]
+    },
+    "data": {
+      "card": "synthetic-secret-1234"
+    },
+    "output": {
+      "card": "[REDACTED]"
+    }
+  },
+  {
+    "name": "phone rejects multiple plus signs",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "rule",
+          "path": "phone",
+          "strategy": "phone"
+        }
+      ]
+    },
+    "data": {
+      "phone": "+0+00000000"
+    },
+    "output": {
+      "phone": "[REDACTED]"
+    }
+  },
+  {
+    "name": "strict explicit removal with empty ancestors",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "rule",
+          "path": "rows[0].id",
+          "strategy": "remove"
+        }
+      ],
+      "defaultAction": "remove",
+      "allowPaths": [
+        "rows[*].id"
+      ]
+    },
+    "data": {
+      "rows": [
+        {
+          "id": 1,
+          "extra": true
+        },
+        {
+          "id": 2,
+          "extra": true
+        }
+      ]
+    },
+    "output": {
+      "rows": [
+        {
+          "id": 2
+        }
+      ]
+    }
+  },
+  {
+    "name": "dangerous malformed terminal selector",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "rule",
+          "path": "a[0]tail",
+          "strategy": "redact"
+        }
+      ]
+    },
+    "data": {},
+    "error": "INVALID_PATH",
+    "compileError": true
+  },
+  {
+    "name": "unknown condition operator",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "rule",
+          "path": "x",
+          "strategy": "redact",
+          "when": {
+            "field": "role",
+            "operator": "guess",
+            "value": true
+          }
+        }
+      ]
+    },
+    "data": {},
+    "error": "INVALID_CONTEXT",
+    "compileError": true
+  },
+  {
+    "name": "integer config boundary",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "rule",
+          "path": "x",
+          "strategy": "redact",
+          "priority": 9007199254740991
+        }
+      ]
+    },
+    "data": {
+      "x": 1
+    },
+    "output": {
+      "x": "[REDACTED]"
+    }
+  },
+  {
+    "name": "invalid text options",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "rule",
+          "path": "x",
+          "strategy": "full",
+          "options": {
+            "maskLength": 4,
+            "preserveLength": true
+          }
+        }
+      ]
+    },
+    "data": {},
+    "error": "INVALID_STRATEGY_OPTIONS",
+    "compileError": true
+  },
+  {
+    "name": "mask that would reproduce original text falls back to redaction",
+    "policy": {
+      "schemaVersion": 1,
+      "rules": [
+        {
+          "id": "value",
+          "path": "value",
+          "strategy": "partial",
+          "options": {
+            "preserveLength": true,
+            "visibleSuffix": 1,
+            "maskChar": "A"
+          }
+        }
+      ]
+    },
+    "data": {
+      "value": "AAAA"
+    },
+    "output": {
+      "value": "[REDACTED]"
+    }
+  }
+]
