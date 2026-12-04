@@ -1,7 +1,7 @@
 {
   "name": "data-mask-policy",
   "version": "0.1.0",
-  "description": "Policy-driven data masking, redaction and sensitive field protection for structured data.",
+  "description": "PII masking and JSON redaction for Node.js and TypeScript. Reusable policies protect sensitive fields in API responses, logs, data exports, and AI payloads.",
   "license": "MIT",
   "author": {
     "name": "Kotcherla Murali Krishna",
@@ -45,14 +45,24 @@
   },
   "keywords": [
     "data-masking",
-    "redaction",
+    "pii-masking",
     "pii",
+    "json-redaction",
+    "redaction",
     "data-privacy",
+    "sensitive-data",
+    "data-protection",
     "policy-engine",
     "json",
+    "field-masking",
+    "api-security",
+    "api-response-masking",
     "log-redaction",
+    "nodejs",
+    "javascript",
     "typescript",
-    "ai-privacy"
+    "ai-privacy",
+    "llm-data-privacy"
   ],
   "scripts": {
     "build": "tsc",

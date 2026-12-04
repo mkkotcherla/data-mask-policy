@@ -1,8 +1,26 @@
 # data-mask-policy
 
-Policy-driven data masking, redaction and sensitive field protection for JSON data. Native TypeScript and Python engines use the same declarative policies and run locally with zero runtime dependencies.
+**PII masking and JSON redaction for Node.js, JavaScript, TypeScript, and Python.** Use one JSON policy across services to protect sensitive fields in API responses, structured logs, data exports, and AI payloads. Both implementations run locally with zero runtime dependencies.
 
-Compile a policy once and reuse it when serving API responses, writing structured logs, producing data extracts or assembling LLM tool inputs. Preserve mode changes configured fields. Strict projection starts with an explicit allowlist before applying transformations.
+## Industry use cases
+
+| Industry | Where to use it | What the policy can do |
+| --- | --- | --- |
+| Banking and financial services | Transaction receipts and support responses | Show a payment card as `***1234`, keep the transaction reference, and drop internal account details. |
+| Insurance | Claim summaries shared with review teams | Keep the claim reference and redact beneficiary names before sharing. |
+| Healthcare | Appointment-status feeds and internal reports | Keep the appointment status, redact the patient ID, and omit unapproved contact or clinical fields. |
+| E-commerce and retail | Order support and loyalty activity | Mask customer email as `d***@example.test` in an order summary or reveal only the last four characters of a loyalty ID. |
+| Human resources and recruitment | Employee directories and hiring pipelines | Redact salary for roles outside authorized HR and remove candidate phone numbers from pipeline views. |
+| Education | Enrollment reporting and program coordination | Keep enrollment status and show a partial student reference. |
+| Travel and hospitality | Booking support and housekeeping dashboards | Show a partial passport reference for approved booking support and remove guest contact details from room-status feeds. |
+| Government and public services | Service-desk application views | Show the application stage while redacting citizen identifiers. |
+| Telecommunications | Activation and account support | Share an activation status with a partially masked subscriber reference. |
+| Manufacturing and logistics | Vendor updates and warehouse displays | Replace contract prices with `withheld` and remove delivery addresses where only shipment status is needed. |
+| Legal services and real estate | Billing feeds and listing workflow reports | Redact client names and remove owner contact details before exporting records. |
+| SaaS and cybersecurity | Tenant support APIs and authentication logs | Remove access tokens and redact authorization headers before serialization. |
+| Data analytics and AI agents | Event exports, tool inputs, and tool results | Fully mask IP addresses in event rows and drop customer emails or other unapproved fields before sending structured data to a model. |
+
+The 20 runnable industry examples include synthetic input, a shared JSON policy, and the expected output in Node.js and Python. [Browse industry examples](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/industry-use-cases.md) · [View the shared JSON fixtures](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/examples/industry.json)
 
 ## Install
 
@@ -135,7 +153,7 @@ console.log(serializeCustomer({ id: 7, email: 'demo@example.test', token: 'synth
 // { statusCode: 200, body: '{"id":7,"email":"d***@example.test"}' }
 ```
 
-## Use cases
+## Common integration patterns
 
 | Boundary | Example policy |
 | --- | --- |
