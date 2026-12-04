@@ -10,6 +10,8 @@ FENCE = re.compile(r"^\x60{3}(js|python)\n(.*?)^\x60{3}$", re.M | re.S)
 EXPECTATIONS = {
     "README.md": [
         ("d***@example.test", "orders"), ("d***@example.test", "orders"),
+        ('{"transactionRef":"TX-DEMO-1","cardNumber":"***1234"}',),
+        ('{"transactionRef":"TX-DEMO-1","cardNumber":"***1234"}',),
         ("{ id: 7 }", "1"), ("{'id': 7}", "1"),
         ("[REDACTED]", "salary"), ("REF-***123",), ("statusCode: 200", "d***@example.test"),
     ],

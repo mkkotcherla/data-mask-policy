@@ -1,6 +1,10 @@
 # data-mask-policy
 
-**PII masking and JSON redaction for Node.js, JavaScript, TypeScript, and Python.** Use one JSON policy across services to protect sensitive fields in API responses, structured logs, data exports, and AI payloads. Both implementations run locally with zero runtime dependencies.
+**data-mask-policy is a policy-driven library for masking PII and redacting structured data in Node.js, TypeScript, and Python.** Give it a record and a JSON policy, and it returns a sanitized copy. A rule can mask an email in every item of an array, redact a customer identifier, or remove an access token before the record leaves your application.
+
+Use it at the point where an API response, structured log, data export, or AI tool payload is about to be shared. For example, a support API can keep a transaction reference and show only the last four digits of a card number. A policy with an explicit field allowlist also drops internal fields added later.
+
+Define the policy once and reuse it across requests and services. Both implementations accept the same JSON policy format and run locally with zero runtime dependencies.
 
 [Install](#install) · [Industry use cases](#industry-use-cases) · [JavaScript and TypeScript API](#javascript-and-typescript-api) · [Python API](#python-api) · [Documentation links](#documentation-links)
 
@@ -14,6 +18,14 @@ python -m pip install data-mask-policy
 ```
 
 The JavaScript package supports Node.js 22, 24, and 26 with ESM, CommonJS, and TypeScript declarations. The Python package supports CPython 3.10–3.14. Versioned distributions and checksums are also available on the [GitHub release](https://github.com/mkkotcherla/data-mask-policy/releases/tag/v0.1.0).
+
+
+If you downloaded a package from the GitHub release, install it from your download directory. [npm tarball](https://github.com/mkkotcherla/data-mask-policy/releases/download/v0.1.0/data-mask-policy-0.1.0.tgz) · [Python wheel](https://github.com/mkkotcherla/data-mask-policy/releases/download/v0.1.0/data_mask_policy-0.1.0-py3-none-any.whl)
+
+```sh
+npm install ./data-mask-policy-0.1.0.tgz
+python -m pip install ./data_mask_policy-0.1.0-py3-none-any.whl
+```
 
 ## Quick start
 
@@ -55,7 +67,59 @@ Each use case has a runnable policy, a synthetic input record, and an expected o
 
 ### Banking and financial services
 
-Keep the transaction reference on a support receipt and display the card number as `***1234`. The synthetic output is `{"transactionRef":"TX-DEMO-1","cardNumber":"***1234"}`. [View the banking and financial services policy example](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/industry-use-cases.md#banking-and-financial-services--banking)
+A customer support receipt needs the transaction reference and the last four digits of the card. This policy permits those two fields and masks the card number. The internal processor note is dropped because the allowlist excludes it. The input below is synthetic.
+
+#### Node.js
+
+After installing the package, save this as `receipt.mjs` and run `node receipt.mjs`.
+
+```js
+import { createMasker } from 'data-mask-policy';
+
+const receiptMasker = createMasker({
+  schemaVersion: 1,
+  defaultAction: 'remove',
+  allowPaths: ['transactionRef', 'cardNumber'],
+  rules: [{ id: 'mask-card', path: 'cardNumber', strategy: 'card', required: true }],
+});
+
+const receipt = {
+  transactionRef: 'TX-DEMO-1',
+  cardNumber: '0000000000001234',
+  processorNote: 'synthetic internal detail',
+};
+
+console.log(JSON.stringify(receiptMasker.apply(receipt)));
+// {"transactionRef":"TX-DEMO-1","cardNumber":"***1234"}
+```
+
+#### Python
+
+Save this as `receipt.py` and run `python receipt.py` after installing the Python package.
+
+```python
+import json
+
+from data_mask_policy import create_masker
+
+receipt_masker = create_masker({
+    "schemaVersion": 1,
+    "defaultAction": "remove",
+    "allowPaths": ["transactionRef", "cardNumber"],
+    "rules": [{"id": "mask-card", "path": "cardNumber", "strategy": "card", "required": True}],
+})
+
+receipt = {
+    "transactionRef": "TX-DEMO-1",
+    "cardNumber": "0000000000001234",
+    "processorNote": "synthetic internal detail",
+}
+
+print(json.dumps(receipt_masker.apply(receipt), separators=(",", ":")))
+# {"transactionRef":"TX-DEMO-1","cardNumber":"***1234"}
+```
+
+[View the banking and financial services policy example](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/industry-use-cases.md#banking-and-financial-services--banking)
 
 ### Insurance
 
