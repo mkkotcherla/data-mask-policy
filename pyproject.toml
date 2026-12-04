@@ -21,7 +21,7 @@ dependencies = []
 
 [project.urls]
 Homepage = "https://github.com/mkkotcherla/data-mask-policy"
-Documentation = "https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/api-python.md"
+Documentation = "https://github.com/mkkotcherla/data-mask-policy/blob/main/docs/api-python.md"
 Repository = "https://github.com/mkkotcherla/data-mask-policy"
 Issues = "https://github.com/mkkotcherla/data-mask-policy/issues"
 Changelog = "https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/CHANGELOG.md"

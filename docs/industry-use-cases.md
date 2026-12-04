@@ -78,7 +78,7 @@ Expected output is `{"orderId": "ORDER-DEMO", "email": "d***@example.test"}`. Tr
 
 ## Retail · `retail`
 
-Show a loyalty activity reference on a kiosk. Protect `loyaltyId` with `identifier`, and permit `activity` for the stated workflow.
+Show a loyalty activity reference on a kiosk. Use `path: "loyaltyId"` to select the field and `strategy: "identifier"` to mask it. The default output keeps the last four code points. Use `options.visibleSuffix` to change that count and `options.maskChar` to change the mask character. The strict allowlist keeps `activity` and the masked `loyaltyId`.
 
 ```sh
 node examples/run-industry.mjs retail

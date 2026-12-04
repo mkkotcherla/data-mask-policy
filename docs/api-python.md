@@ -72,6 +72,37 @@ print(redact(None))                        # [REDACTED]
 print(mask_string("四🦉二", {"visibleSuffix": 1, "preserveLength": True}))  # **二
 ```
 
+
+## Mask a field or an entire retail record
+
+Use `mask_identifier(value, options)` to mask an individual loyalty ID. Use `mask_object(data, policy)` to mask it inside a record while keeping other approved fields. Python function names use snake_case. Shared JSON policy and option keys use the same spelling in both runtimes, including `allowPaths`, `visibleSuffix`, and `maskChar`.
+
+```python
+import json
+
+from data_mask_policy import mask_identifier, mask_object
+
+print(mask_identifier("LOYALTY-0123", {"visibleSuffix": 2, "maskChar": "#"}))
+# ###23
+
+policy = {
+    "schemaVersion": 1,
+    "defaultAction": "remove",
+    "allowPaths": ["activity", "loyaltyId"],
+    "rules": [{
+        "id": "mask-loyalty-id",
+        "path": "loyaltyId",
+        "strategy": "identifier",
+        "options": {"visibleSuffix": 4, "maskChar": "*"},
+    }],
+}
+record = {"activity": "points-earned", "loyaltyId": "LOYALTY-0123", "internal": "synthetic"}
+print(json.dumps(mask_object(record, policy), separators=(",", ":")))
+# {"activity":"points-earned","loyaltyId":"***0123"}
+```
+
+[Browse the industry field matrix](https://github.com/mkkotcherla/data-mask-policy#fields-you-can-mask-by-industry) · [Run the retail fixture](industry-use-cases.md#retail--retail)
+
 ## Type exports
 
 | Names | Meaning |

@@ -65,6 +65,33 @@ The banking, healthcare, e-commerce, and SaaS sections below include copy-and-ru
 
 [Read the full industry use case guide](https://github.com/mkkotcherla/data-mask-policy/blob/main/docs/industry-use-cases.md) · [Open the runnable JSON fixtures](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/examples/industry.json)
 
+### Fields you can mask by industry
+
+These rows show the exact field names used by the runnable examples. In your own payload, set `path` to the field you want to protect. For nested data, you can use a path like `orders[*].email` to mask the email in every order.
+
+| Industry | Field to protect | Strategy | Protected field in output | Field kept |
+| --- | --- | --- | --- | --- |
+| [Banking and financial services](#banking-and-financial-services) | `cardNumber` | `card` | `***1234` | `transactionRef` |
+| [Insurance](#insurance) | `beneficiaryName` | `redact` | `[REDACTED]` | `claimRef` |
+| [Healthcare](#healthcare) | `patientId` | `redact` | `[REDACTED]` | `appointmentStatus` |
+| [E-commerce](#e-commerce) | `email` | `email` | `d***@example.test` | `orderId` |
+| [Retail](#retail) | `loyaltyId` | `identifier` | `***0123` | `activity` |
+| [Human resources](#human-resources) | `salary` | `redact` for roles outside authorized HR | `[REDACTED]` | `jobFamily` |
+| [Recruitment](#recruitment) | `candidatePhone` | `remove` | Field omitted | `stage` |
+| [Education](#education) | `studentId` | `identifier` | `***0123` | `enrollmentStatus` |
+| [Travel](#travel) | `passport` | `passport` | `***001` | `bookingRef` |
+| [Hospitality](#hospitality) | `guestEmail` | `remove` | Field omitted | `roomStatus` |
+| [Government and public services](#government-and-public-services) | `citizenId` | `redact` | `[REDACTED]` | `status` |
+| [Telecommunications](#telecommunications) | `subscriberRef` | `identifier` | `***0123` | `activation` |
+| [Manufacturing](#manufacturing) | `contractPrice` | `replace` | `withheld` | `lineStatus` |
+| [Logistics](#logistics) | `deliveryAddress` | `remove` | Field omitted | `shipmentStatus` |
+| [Legal services](#legal-services) | `clientName` | `redact` | `[REDACTED]` | `matterStatus` |
+| [Real estate](#real-estate) | `ownerContact` | `remove` | Field omitted | `listingStatus` |
+| [SaaS](#saas) | `token` | `remove` | Field omitted | `incident` |
+| [Cybersecurity](#cybersecurity) | `authorization` | `redact` | `[REDACTED]` | `event` |
+| [Data analytics](#data-analytics) | `userIp` | `ip` | `***` | `eventType` |
+| [AI agents](#ai-agents) | `customerEmail` | `remove` | Field omitted | `action` |
+
 ### Banking and financial services
 
 A customer support receipt needs the transaction reference and the last four digits of the card. This policy permits those two fields and masks the card number. The internal processor note is dropped because the allowlist excludes it. The input below is synthetic.
@@ -175,7 +202,33 @@ print(json.dumps(order_masker.apply(order), separators=(",", ":")))
 
 ### Retail
 
-Show points activity on a loyalty kiosk and expose only the last four characters of the loyalty ID. [View the retail policy example](https://github.com/mkkotcherla/data-mask-policy/blob/main/docs/industry-use-cases.md#retail--retail)
+A loyalty kiosk can show points activity and the final four characters of a loyalty ID. The policy uses `path` to select `loyaltyId`, `strategy` to apply identifier masking, and `options.visibleSuffix` to set how many characters to show. The strict allowlist also keeps `activity` and excludes any other fields.
+
+```json
+{
+  "schemaVersion": 1,
+  "defaultAction": "remove",
+  "allowPaths": [
+    "activity",
+    "loyaltyId"
+  ],
+  "rules": [
+    {
+      "id": "mask-loyalty-id",
+      "path": "loyaltyId",
+      "strategy": "identifier",
+      "options": {
+        "visibleSuffix": 4,
+        "maskChar": "*"
+      }
+    }
+  ]
+}
+```
+
+With synthetic input `{"activity":"points-earned","loyaltyId":"LOYALTY-0123","newInternalField":"synthetic internal detail"}`, the result is `{"activity":"points-earned","loyaltyId":"***0123"}`.
+
+Use the runnable Retail fixture from a checkout of this repository. [View the retail policy example](https://github.com/mkkotcherla/data-mask-policy/blob/main/docs/industry-use-cases.md#retail--retail)
 
 ### Human resources
 
@@ -258,7 +311,7 @@ Keep the tool action and remove the customer email before sending the tool resul
 
 Import `createMasker` from `data-mask-policy` in Node.js. TypeScript declarations cover the policy, input, outputs, and typed errors. Use `maskObject(data, policy)` for a one-off call, or reuse `createMasker(policy).apply(data)` in a request handler. CommonJS consumers can use `require('data-mask-policy')`. Use `applyWithReport` when you need the masked value and aggregate diagnostics.
 
-[Open the JavaScript and TypeScript API reference](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/api-javascript.md)
+[Open the JavaScript and TypeScript API reference](https://github.com/mkkotcherla/data-mask-policy/blob/main/docs/api-javascript.md)
 
 ```js
 import { createMasker } from 'data-mask-policy';
@@ -275,7 +328,7 @@ console.log(data, report.removedFields); // { id: 7 } 1
 
 Import `create_masker` from `data_mask_policy`. Use `mask_object(data, policy)` for a one-off call, or reuse `create_masker(policy).apply(data, context=...)` in a service or export job. `apply_with_report` returns the sanitized value and aggregate diagnostics. The package ships Python type information.
 
-[Open the Python API reference](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/api-python.md)
+[Open the Python API reference](https://github.com/mkkotcherla/data-mask-policy/blob/main/docs/api-python.md)
 
 ```python
 from data_mask_policy import create_masker
@@ -335,9 +388,17 @@ Use `redact` to replace a value with a redaction marker, `remove` to drop a fiel
 
 [See the masking strategy options and defaults](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/masking-strategies.md)
 
+| Masking option | What it controls |
+| --- | --- |
+| `visiblePrefix` and `visibleSuffix` | Characters to keep at the start and end for strategies that support visible characters, such as `identifier` and `partial`. |
+| `maskChar` | The character that replaces hidden text. Defaults to `*`. |
+| `maskLength` or `preserveLength` | A fixed mask length or one replacement character for each hidden character. |
+| `replacement` | The constant to use with `replace`, or an optional text marker with `redact`. |
+| `invalidInput` | For text strategies, redact an invalid value or raise a typed error. |
+
 ### Trusted custom strategies
 
-[See custom strategies and typed errors](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/api-python.md#custom-strategy-and-errors).
+[See custom strategies and typed errors](https://github.com/mkkotcherla/data-mask-policy/blob/main/docs/api-python.md#custom-strategy-and-errors).
 
 ```python
 from data_mask_policy import create_masker
@@ -453,8 +514,8 @@ Kotcherla Murali Krishna · [mkkotcherla](https://github.com/mkkotcherla)
 
 ## Documentation links
 
-- [JavaScript and TypeScript API](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/api-javascript.md)
-- [Python API](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/api-python.md)
+- [JavaScript and TypeScript API](https://github.com/mkkotcherla/data-mask-policy/blob/main/docs/api-javascript.md)
+- [Python API](https://github.com/mkkotcherla/data-mask-policy/blob/main/docs/api-python.md)
 - [Policy reference](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/policy-reference.md)
 - [JSON Schema](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/specification/policy-schema.json)
 - [Shared semantics](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/specification/semantics.md)

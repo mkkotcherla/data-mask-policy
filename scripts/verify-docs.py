@@ -22,9 +22,12 @@ EXPECTATIONS = {
     ],
     "docs/api-javascript.md": [
         ("true", "d***@example.test", "1"), ("10+", "MISSING_REQUIRED_FIELD 0"), ("***1234", "**二"),
+        ('###23', '{"activity":"points-earned","loyaltyId":"***0123"}'),
     ],
     "docs/api-python.md": [
-        ("True", "d***@example.test", "1"), ("10+", "MISSING_REQUIRED_FIELD 0"), ("***1234", "**二"), ("id", "7"),
+        ("True", "d***@example.test", "1"), ("10+", "MISSING_REQUIRED_FIELD 0"), ("***1234", "**二"),
+        ('###23', '{"activity":"points-earned","loyaltyId":"***0123"}'),
+        ("id", "7"),
     ],
     "docs/industry-use-cases.md": [("TX-DEMO-1", "***1234"), ("TX-DEMO-1", "***1234")],
 }

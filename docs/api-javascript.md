@@ -74,6 +74,35 @@ console.log(redact(null));                    // [REDACTED]
 console.log(maskString('四🦉二', { visibleSuffix: 1, preserveLength: true })); // **二
 ```
 
+
+## Mask a field or an entire retail record
+
+Use `maskIdentifier(value, options)` when you already have the value. Use `maskObject(data, policy)` to select the field by its `path`, protect it with the `identifier` strategy, and control which fields are returned. The policy uses `options.visibleSuffix` and `options.maskChar` for the same controls as the scalar helper.
+
+```js
+import { maskIdentifier, maskObject } from 'data-mask-policy';
+
+console.log(maskIdentifier('LOYALTY-0123', { visibleSuffix: 2, maskChar: '#' }));
+// ###23
+
+const policy = {
+  schemaVersion: 1,
+  defaultAction: 'remove',
+  allowPaths: ['activity', 'loyaltyId'],
+  rules: [{
+    id: 'mask-loyalty-id',
+    path: 'loyaltyId',
+    strategy: 'identifier',
+    options: { visibleSuffix: 4, maskChar: '*' },
+  }],
+};
+const record = { activity: 'points-earned', loyaltyId: 'LOYALTY-0123', internal: 'synthetic' };
+console.log(JSON.stringify(maskObject(record, policy)));
+// {"activity":"points-earned","loyaltyId":"***0123"}
+```
+
+[Browse the industry field matrix](https://github.com/mkkotcherla/data-mask-policy#fields-you-can-mask-by-industry) · [Run the retail fixture](industry-use-cases.md#retail--retail)
+
 ## Type exports
 
 | Names | Meaning |

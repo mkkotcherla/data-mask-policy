@@ -19,15 +19,17 @@ npm publish ./artifacts/data-mask-policy-0.1.0.tgz --dry-run --access public --r
 
 The npm dry run exercises packaging and invocation. Registry account permission and version reservation need actual authorized publication. Twine check is a local metadata check.
 
-## First npm upload for v0.1.0
+## First registry uploads for v0.1.0
 
-Build the npm candidate from the current README and manifest. The GitHub v0.1.0 release lists its own downloadable artifacts and checksums.
+Build the registry candidates from the current README and package manifests. The GitHub v0.1.0 release lists its own downloadable artifacts and checksums.
 
-    mkdir -p artifacts/npm
+    mkdir -p artifacts/npm artifacts/pypi
     npm pack --pack-destination artifacts/npm
-    shasum -a 256 artifacts/npm/data-mask-policy-0.1.0.tgz
+    python -m build --outdir artifacts/pypi
+    python -m twine check --strict artifacts/pypi/*.whl artifacts/pypi/*.tar.gz
+    shasum -a 256 artifacts/npm/*.tgz artifacts/pypi/*.whl artifacts/pypi/*.tar.gz
 
-Use this candidate for the first npm upload. The Python release files are in the GitHub release.
+Use these candidates for the first npm and PyPI uploads so both registry pages display the current industry field matrix and examples.
 
 ## Publish an approved release
 
@@ -39,12 +41,12 @@ curl -sS -w '\nHTTP %{http_code}\n' https://pypi.org/pypi/data-mask-policy/json
 npm whoami --registry=https://registry.npmjs.org
 ```
 
-A registry-origin 404 means no listing was returned at that time. Check for a project name conflict or reservation error if registration fails. Treat authentication, rate-limit and transport errors as unresolved. Verify the reviewed npm candidate against its recorded SHA-256. For the published GitHub assets, verify SHA-256 against the release report. Follow npm's account and publishing flow using 2FA or eligible configured publishing credentials. Use an approved PyPI token stored through the supported credential flow or a configured trusted publisher. Keep credentials out of chat, shell history, and repository files. [npm public packages](https://docs.npmjs.com/creating-and-publishing-unscoped-public-packages/) · [npm publishing security](https://docs.npmjs.com/requiring-2fa-for-package-publishing-and-settings-modification/) · [Python Packaging User Guide](https://packaging.python.org/en/latest/tutorials/packaging-projects/) · [PyPI Trusted Publishing](https://docs.pypi.org/trusted-publishers/)
+A registry-origin 404 means no listing was returned at that time. Check for a project name conflict or reservation error if registration fails. Treat authentication, rate-limit and transport errors as unresolved. Verify the reviewed registry candidates against their recorded SHA-256 values. For the published GitHub assets, verify SHA-256 against the release report. Follow npm's account and publishing flow using 2FA or eligible configured publishing credentials. Use an approved PyPI token stored through the supported credential flow or a configured trusted publisher. Keep credentials out of chat, shell history, and repository files. [npm public packages](https://docs.npmjs.com/creating-and-publishing-unscoped-public-packages/) · [npm publishing security](https://docs.npmjs.com/requiring-2fa-for-package-publishing-and-settings-modification/) · [Python Packaging User Guide](https://packaging.python.org/en/latest/tutorials/packaging-projects/) · [PyPI Trusted Publishing](https://docs.pypi.org/trusted-publishers/)
 
 ```sh
 npm publish ./artifacts/npm/data-mask-policy-0.1.0.tgz --access public --registry=https://registry.npmjs.org
 python -m twine upload --repository pypi \
-  artifacts/data_mask_policy-0.1.0-py3-none-any.whl artifacts/data_mask_policy-0.1.0.tar.gz
+  artifacts/pypi/data_mask_policy-0.1.0-py3-none-any.whl artifacts/pypi/data_mask_policy-0.1.0.tar.gz
 ```
 
 Create the GitHub release and attach the verified archives and checksums. Verify the published files against the local release artifacts. Links to versioned documentation use the matching Git tag.
