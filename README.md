@@ -61,9 +61,9 @@ CommonJS uses synchronous `require('data-mask-policy')`. TypeScript exports type
 
 ## Industry use cases
 
-Each use case has a runnable policy, a synthetic input record, and an expected output verified in Node.js and Python.
+The banking, healthcare, e-commerce, and SaaS sections below include copy-and-run snippets. The industry guide gives a Node.js and Python command for each of the 20 policies, with synthetic input and verified output.
 
-[Read the full industry use case guide](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/industry-use-cases.md) · [Open the runnable JSON fixtures](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/examples/industry.json)
+[Read the full industry use case guide](https://github.com/mkkotcherla/data-mask-policy/blob/main/docs/industry-use-cases.md) · [Open the runnable JSON fixtures](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/examples/industry.json)
 
 ### Banking and financial services
 
@@ -119,83 +119,140 @@ print(json.dumps(receipt_masker.apply(receipt), separators=(",", ":")))
 # {"transactionRef":"TX-DEMO-1","cardNumber":"***1234"}
 ```
 
-[View the banking and financial services policy example](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/industry-use-cases.md#banking-and-financial-services--banking)
+[View the banking and financial services policy example](https://github.com/mkkotcherla/data-mask-policy/blob/main/docs/industry-use-cases.md#banking-and-financial-services--banking)
 
 ### Insurance
 
-Share the claim reference with an external review queue and replace the beneficiary name with `[REDACTED]`. [View the insurance policy example](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/industry-use-cases.md#insurance--insurance)
+Share the claim reference with an external review queue and replace the beneficiary name with `[REDACTED]`. [View the insurance policy example](https://github.com/mkkotcherla/data-mask-policy/blob/main/docs/industry-use-cases.md#insurance--insurance)
 
 ### Healthcare
 
-Send appointment status to reporting, redact the patient ID, and exclude unapproved clinical notes and contact fields. An example reporting record is `{"appointmentStatus":"checked-in","patientId":"[REDACTED]"}`. [View the healthcare policy example](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/industry-use-cases.md#healthcare--healthcare)
+Apply this policy before exporting appointment status. It redacts the patient ID and excludes clinical notes from the result.
+
+```js
+import { createMasker } from 'data-mask-policy';
+
+const appointmentMasker = createMasker({
+  schemaVersion: 1,
+  defaultAction: 'remove',
+  allowPaths: ['appointmentStatus', 'patientId'],
+  rules: [{ id: 'redact-patient', path: 'patientId', strategy: 'redact' }],
+});
+
+const appointment = {
+  appointmentStatus: 'checked-in',
+  patientId: 'PAT-DEMO-7',
+  clinicalNotes: 'synthetic internal note',
+};
+console.log(JSON.stringify(appointmentMasker.apply(appointment)));
+// {"appointmentStatus":"checked-in","patientId":"[REDACTED]"}
+```
+
+[View the healthcare policy example](https://github.com/mkkotcherla/data-mask-policy/blob/main/docs/industry-use-cases.md#healthcare--healthcare)
 
 ### E-commerce
 
-Return the order ID in a support summary and mask the customer email as `d***@example.test`. [View the e-commerce policy example](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/industry-use-cases.md#e-commerce--ecommerce)
+Use this policy on an order support response to keep the order ID and partially mask the customer email.
+
+```python
+import json
+
+from data_mask_policy import create_masker
+
+order_masker = create_masker({
+    "schemaVersion": 1,
+    "defaultAction": "remove",
+    "allowPaths": ["orderId", "email"],
+    "rules": [{"id": "mask-email", "path": "email", "strategy": "email"}],
+})
+
+order = {"orderId": "ORDER-DEMO", "email": "demo@example.test", "internalNote": "synthetic"}
+print(json.dumps(order_masker.apply(order), separators=(",", ":")))
+# {"orderId":"ORDER-DEMO","email":"d***@example.test"}
+```
+
+[View the e-commerce policy example](https://github.com/mkkotcherla/data-mask-policy/blob/main/docs/industry-use-cases.md#e-commerce--ecommerce)
 
 ### Retail
 
-Show points activity on a loyalty kiosk and expose only the last four characters of the loyalty ID. [View the retail policy example](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/industry-use-cases.md#retail--retail)
+Show points activity on a loyalty kiosk and expose only the last four characters of the loyalty ID. [View the retail policy example](https://github.com/mkkotcherla/data-mask-policy/blob/main/docs/industry-use-cases.md#retail--retail)
 
 ### Human resources
 
-Keep job family in an employee view and redact salary when the authenticated role falls outside authorized HR. [View the human resources policy example](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/industry-use-cases.md#human-resources--hr)
+Keep job family in an employee view and redact salary when the authenticated role falls outside authorized HR. [View the human resources policy example](https://github.com/mkkotcherla/data-mask-policy/blob/main/docs/industry-use-cases.md#human-resources--hr)
 
 ### Recruitment
 
-Share a candidate's pipeline stage with the hiring panel and remove the candidate's phone number. [View the recruitment policy example](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/industry-use-cases.md#recruitment--recruitment)
+Share a candidate's pipeline stage with the hiring panel and remove the candidate's phone number. [View the recruitment policy example](https://github.com/mkkotcherla/data-mask-policy/blob/main/docs/industry-use-cases.md#recruitment--recruitment)
 
 ### Education
 
-Send enrollment status to the program coordinator with a partial student reference. [View the education policy example](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/industry-use-cases.md#education--education)
+Send enrollment status to the program coordinator with a partial student reference. [View the education policy example](https://github.com/mkkotcherla/data-mask-policy/blob/main/docs/industry-use-cases.md#education--education)
 
 ### Travel
 
-Keep the booking reference for support and show only a short suffix of the passport number. [View the travel policy example](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/industry-use-cases.md#travel--travel)
+Keep the booking reference for support and show only a short suffix of the passport number. [View the travel policy example](https://github.com/mkkotcherla/data-mask-policy/blob/main/docs/industry-use-cases.md#travel--travel)
 
 ### Hospitality
 
-Send room readiness to housekeeping and omit the guest email from that view. [View the hospitality policy example](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/industry-use-cases.md#hospitality--hospitality)
+Send room readiness to housekeeping and omit the guest email from that view. [View the hospitality policy example](https://github.com/mkkotcherla/data-mask-policy/blob/main/docs/industry-use-cases.md#hospitality--hospitality)
 
 ### Government and public services
 
-Show application stage to the service desk and redact citizen identifiers. [View the government and public services policy example](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/industry-use-cases.md#government--government)
+Show application stage to the service desk and redact citizen identifiers. [View the government and public services policy example](https://github.com/mkkotcherla/data-mask-policy/blob/main/docs/industry-use-cases.md#government--government)
 
 ### Telecommunications
 
-Show line activation status with a partially masked subscriber reference. [View the telecommunications policy example](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/industry-use-cases.md#telecommunications--telecommunications)
+Show line activation status with a partially masked subscriber reference. [View the telecommunications policy example](https://github.com/mkkotcherla/data-mask-policy/blob/main/docs/industry-use-cases.md#telecommunications--telecommunications)
 
 ### Manufacturing
 
-Share production status with a vendor and replace the contract price with `withheld`. [View the manufacturing policy example](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/industry-use-cases.md#manufacturing--manufacturing)
+Share production status with a vendor and replace the contract price with `withheld`. [View the manufacturing policy example](https://github.com/mkkotcherla/data-mask-policy/blob/main/docs/industry-use-cases.md#manufacturing--manufacturing)
 
 ### Logistics
 
-Send the shipment status to a warehouse display and omit the delivery address. [View the logistics policy example](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/industry-use-cases.md#logistics--logistics)
+Send the shipment status to a warehouse display and omit the delivery address. [View the logistics policy example](https://github.com/mkkotcherla/data-mask-policy/blob/main/docs/industry-use-cases.md#logistics--logistics)
 
 ### Legal services
 
-Share matter status with billing and redact the client name. [View the legal services policy example](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/industry-use-cases.md#legal-services--legal)
+Share matter status with billing and redact the client name. [View the legal services policy example](https://github.com/mkkotcherla/data-mask-policy/blob/main/docs/industry-use-cases.md#legal-services--legal)
 
 ### Real estate
 
-Export listing workflow status for reporting and remove the owner's contact field. [View the real estate policy example](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/industry-use-cases.md#real-estate--real-estate)
+Export listing workflow status for reporting and remove the owner's contact field. [View the real estate policy example](https://github.com/mkkotcherla/data-mask-policy/blob/main/docs/industry-use-cases.md#real-estate--real-estate)
 
 ### SaaS
 
-Send the incident ID to support and remove the access token from tenant diagnostic records. A diagnostic record with an access token becomes `{"incident":"INC-DEMO"}`. [View the SaaS policy example](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/industry-use-cases.md#saas--saas)
+Sanitize a tenant diagnostic record before sharing it with customer support. The policy keeps the incident ID and removes the access token.
+
+```js
+import { createMasker } from 'data-mask-policy';
+
+const diagnosticMasker = createMasker({
+  schemaVersion: 1,
+  defaultAction: 'remove',
+  allowPaths: ['incident', 'token'],
+  rules: [{ id: 'strip-token', path: 'token', strategy: 'remove' }],
+});
+
+const diagnostic = { incident: 'INC-DEMO', token: 'synthetic-access-token' };
+console.log(JSON.stringify(diagnosticMasker.apply(diagnostic)));
+// {"incident":"INC-DEMO"}
+```
+
+[View the SaaS policy example](https://github.com/mkkotcherla/data-mask-policy/blob/main/docs/industry-use-cases.md#saas--saas)
 
 ### Cybersecurity
 
-Keep the authentication event name and redact the authorization header before writing the structured log. [View the cybersecurity policy example](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/industry-use-cases.md#cybersecurity--cybersecurity)
+Keep the authentication event name and redact the authorization header before writing the structured log. [View the cybersecurity policy example](https://github.com/mkkotcherla/data-mask-policy/blob/main/docs/industry-use-cases.md#cybersecurity--cybersecurity)
 
 ### Data analytics
 
-Keep the event type and fully mask the source IP address before exporting a row. [View the data analytics policy example](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/industry-use-cases.md#data-analytics--data-analytics)
+Keep the event type and fully mask the source IP address before exporting a row. [View the data analytics policy example](https://github.com/mkkotcherla/data-mask-policy/blob/main/docs/industry-use-cases.md#data-analytics--data-analytics)
 
 ### AI agents
 
-Keep the tool action and remove the customer email before sending the tool result into a model request. [View the AI agents policy example](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/industry-use-cases.md#ai-agents--ai-agents)
+Keep the tool action and remove the customer email before sending the tool result into a model request. [View the AI agents policy example](https://github.com/mkkotcherla/data-mask-policy/blob/main/docs/industry-use-cases.md#ai-agents--ai-agents)
 
 ## JavaScript and TypeScript API
 
@@ -402,7 +459,7 @@ Kotcherla Murali Krishna · [mkkotcherla](https://github.com/mkkotcherla)
 - [JSON Schema](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/specification/policy-schema.json)
 - [Shared semantics](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/specification/semantics.md)
 - [Masking strategies](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/masking-strategies.md)
-- [Industry use cases](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/industry-use-cases.md)
+- [Industry use cases](https://github.com/mkkotcherla/data-mask-policy/blob/main/docs/industry-use-cases.md)
 - [Framework integrations](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/integrations.md)
 - [Performance measurements](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/performance.md)
 - [Troubleshooting](https://github.com/mkkotcherla/data-mask-policy/blob/v0.1.0/docs/troubleshooting.md)
